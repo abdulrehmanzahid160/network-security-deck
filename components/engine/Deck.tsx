@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { BlackScreen } from "./BlackScreen";
 import { DeckProvider, useDeck } from "./DeckProvider";
 import { FullscreenHint, JumpIndicator } from "./FullscreenHint";
+import { Prefetcher } from "./Prefetcher";
 import { ProgressBar } from "./ProgressBar";
 import { SlideView } from "./SlideView";
 import { Stage } from "./Stage";
@@ -38,6 +39,7 @@ function AudienceView() {
         <JumpIndicator jump={state.jump} />
       </Stage>
       <BlackScreen blank={state.blank} onDismiss={() => controller?.setBlank("none")} />
+      <Prefetcher />
     </>
   );
 }
