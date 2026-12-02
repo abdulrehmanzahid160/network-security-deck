@@ -1,5 +1,23 @@
 import type { ComponentType } from "react";
-import { Stub } from "@/components/slides/Stub";
+import { Intro } from "@/components/slides/Intro";
+import { S00Title } from "@/components/slides/S00Title";
+import { S01Wifi } from "@/components/slides/S01Wifi";
+import { S02Door } from "@/components/slides/S02Door";
+import { S03Stranger } from "@/components/slides/S03Stranger";
+import { S05Packet } from "@/components/slides/S05Packet";
+import { S06Ports } from "@/components/slides/S06Ports";
+import { S07RuleCheck } from "@/components/slides/S07RuleCheck";
+import { S08RuleOrder } from "@/components/slides/S08RuleOrder";
+import { S09Stateful } from "@/components/slides/S09Stateful";
+import { S11Types } from "@/components/slides/S11Types";
+import { S12Placement } from "@/components/slides/S12Placement";
+import { S10Simulator } from "@/components/slides/S10Simulator";
+import { S13Target } from "@/components/slides/S13Target";
+import { S14Equifax } from "@/components/slides/S14Equifax";
+import { S15ZeroTrust } from "@/components/slides/S15ZeroTrust";
+import { S16AiFirewall } from "@/components/slides/S16AiFirewall";
+import { S17Closing } from "@/components/slides/S17Closing";
+import { S18Thanks } from "@/components/slides/S18Thanks";
 
 export type Speaker = "Abdul" | "Abid" | "Both";
 
@@ -20,8 +38,7 @@ export type SlideDef = {
 
 /**
  * The ordered deck. Adding, removing or reordering a slide only happens here.
- * Milestone 1: every slide is drawn by <Stub>, a step demonstrator. Each later
- * milestone swaps in the real component (S00Title, S01Wifi, …).
+ * Each slide's component lives in components/slides (S00Title … S18Thanks).
  */
 export const deck: readonly SlideDef[] = [
   {
@@ -32,7 +49,7 @@ export const deck: readonly SlideDef[] = [
     steps: 1,
     minutes: 0.3,
     notes: ["greet", "names", "“before we start — a few questions”"],
-    Component: Stub,
+    Component: S00Title,
   },
   {
     id: "q-wifi",
@@ -42,7 +59,7 @@ export const deck: readonly SlideDef[] = [
     steps: 2,
     minutes: 0.5,
     notes: ["ask", "wait for hands", "“so all of you were on a network”"],
-    Component: Stub,
+    Component: S01Wifi,
   },
   {
     id: "q-door",
@@ -52,7 +69,7 @@ export const deck: readonly SlideDef[] = [
     steps: 2,
     minutes: 0.5,
     notes: ["ask", "take 1–2 answers", "don't explain yet"],
-    Component: Stub,
+    Component: S02Door,
   },
   {
     id: "q-stranger",
@@ -62,7 +79,7 @@ export const deck: readonly SlideDef[] = [
     steps: 2,
     minutes: 0.5,
     notes: ["ask", "“lock it? check who it is? keep a list?”", "→ play intro"],
-    Component: Stub,
+    Component: S03Stranger,
   },
   {
     id: "intro",
@@ -73,7 +90,7 @@ export const deck: readonly SlideDef[] = [
     autoplay: true,
     minutes: 0.7,
     notes: ["let it play", "stay silent", "then: “That's exactly where we start: firewall rules.”"],
-    Component: Stub,
+    Component: Intro,
   },
   {
     id: "packet-anatomy",
@@ -83,7 +100,7 @@ export const deck: readonly SlideDef[] = [
     steps: 4,
     minutes: 0.9,
     notes: ["5-tuple", "IP = which machine", "port = which service", "label vs contents"],
-    Component: Stub,
+    Component: S05Packet,
   },
   {
     id: "ports-doors",
@@ -93,7 +110,7 @@ export const deck: readonly SlideDef[] = [
     steps: 6,
     minutes: 0.9,
     notes: ["65,535 ports", "common ones", "SSH = remote login", "close what you don't use"],
-    Component: Stub,
+    Component: S06Ports,
   },
   {
     id: "rule-check",
@@ -103,7 +120,7 @@ export const deck: readonly SlideDef[] = [
     steps: 4,
     minutes: 1.3,
     notes: ["rule list", "first match", "default deny = heart of it", "RDP 3389"],
-    Component: Stub,
+    Component: S07RuleCheck,
   },
   {
     id: "rule-order",
@@ -113,7 +130,7 @@ export const deck: readonly SlideDef[] = [
     steps: 3,
     minutes: 0.5,
     notes: ["order = security", "misconfiguration", "most real failures are config"],
-    Component: Stub,
+    Component: S08RuleOrder,
   },
   {
     id: "stateful",
@@ -128,7 +145,7 @@ export const deck: readonly SlideDef[] = [
       "replies allowed automatically",
       "unsolicited = dropped",
     ],
-    Component: Stub,
+    Component: S09Stateful,
   },
   {
     id: "simulator",
@@ -144,7 +161,7 @@ export const deck: readonly SlideDef[] = [
       "4) allow tcp port 443",
     ],
     handoff: "→ Abid: ‘Now that we know how it decides, where do we actually put it?’",
-    Component: Stub,
+    Component: S10Simulator,
   },
   {
     id: "types",
@@ -159,7 +176,7 @@ export const deck: readonly SlideDef[] = [
       "WAF = layer 7, SQL injection",
       "more inspection = more cost",
     ],
-    Component: Stub,
+    Component: S11Types,
   },
   {
     id: "placement",
@@ -174,7 +191,7 @@ export const deck: readonly SlideDef[] = [
       "defense in depth",
       "host firewall = ufw / Windows Defender Firewall",
     ],
-    Component: Stub,
+    Component: S12Placement,
   },
   {
     id: "case-target",
@@ -184,7 +201,7 @@ export const deck: readonly SlideDef[] = [
     steps: 5,
     minutes: 1.3,
     notes: ["HVAC vendor credentials", "reached point-of-sale", "~40 million cards", "segmentation"],
-    Component: Stub,
+    Component: S13Target,
   },
   {
     id: "case-equifax",
@@ -199,7 +216,7 @@ export const deck: readonly SlideDef[] = [
       "traffic not inspected",
       "~147 million people",
     ],
-    Component: Stub,
+    Component: S14Equifax,
   },
   {
     id: "zero-trust",
@@ -214,7 +231,7 @@ export const deck: readonly SlideDef[] = [
       "identity + device",
       "least privilege",
     ],
-    Component: Stub,
+    Component: S15ZeroTrust,
   },
   {
     id: "ai-firewall",
@@ -228,7 +245,7 @@ export const deck: readonly SlideDef[] = [
       "AI guardrails = firewall for language",
       "same principle: inspect, allow, deny",
     ],
-    Component: Stub,
+    Component: S16AiFirewall,
   },
   {
     id: "closing-question",
@@ -238,7 +255,7 @@ export const deck: readonly SlideDef[] = [
     steps: 2,
     minutes: 0.3,
     notes: ["ask", "pause", "“your laptop has a firewall — is it on?”"],
-    Component: Stub,
+    Component: S17Closing,
   },
   {
     id: "thanks",
@@ -248,6 +265,6 @@ export const deck: readonly SlideDef[] = [
     steps: 1,
     minutes: 3,
     notes: ["Abdul: how it works", "Abid: where & why"],
-    Component: Stub,
+    Component: S18Thanks,
   },
 ];
