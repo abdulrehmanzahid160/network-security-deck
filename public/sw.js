@@ -16,7 +16,7 @@
 const VERSION = new URL(self.location.href).searchParams.get("v") || "1";
 const CACHE = `deck-v${VERSION}`;
 const ORIGIN = self.location.origin;
-const SLIDE_COUNT = 19; // the Prefetcher sends the real list; this is only the install shell
+const SLIDE_COUNT = 7; // the Prefetcher sends the real list; this is only the install shell
 
 const SHELL = [
   "/",

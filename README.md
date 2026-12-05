@@ -83,7 +83,9 @@ Drag that window onto the laptop screen and keep the main window fullscreen on t
 
 ### Short mode
 
-Add `?mode=short` to the address, or press **S**. It skips the optional slides 8 (rule order), 14 (Equifax) and 16 (firewalls for AI). The progress bar and the presenter timers adjust to the shorter plan.
+The deck is now a ~2-minute showcase: title → the animated intro (~35 s) → the rule check → the live simulator → where firewalls sit → zero trust → questions (7 slides, every one of them core). Short mode (`?mode=short` or **S**) still works, but it only skips slides marked `core: false` in `lib/deck.ts`, and there are none in this cut.
+
+To bring back the full 19-slide talk, add the other slides' entries back to `lib/deck.ts`. Their components are all still in `components/slides`, and the full list is in the git history.
 
 ### Addresses
 
